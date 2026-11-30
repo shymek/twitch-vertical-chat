@@ -20,3 +20,7 @@ It is Twitch's own chat, only repositioned with CSS, so emotes, chat settings an
 - The expanded chat covers the channel info; collapse the chat to see it again.
 - Theatre mode (Alt+T): the stream sits at the very top with the chat below it.
 - The extension kicks in when the window is narrower than a 3:4 aspect ratio.
+
+## License
+
+[MIT](LICENSE). Not affiliated with or endorsed by Twitch.
