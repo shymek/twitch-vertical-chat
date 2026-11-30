@@ -4,6 +4,8 @@ A Chrome extension for portrait (9:16) monitors. When the window is in portrait 
 
 It is Twitch's own chat, only repositioned with CSS, so emotes, chat settings and user cards work as usual. In a landscape window Twitch looks the same as always.
 
+![Before and after](screenshots/store-1280x800.png)
+
 ## Installation
 
 1. Download this repository (Code → Download ZIP) and unpack it.
