@@ -1,0 +1,92 @@
+/*
+ * Twitch Vertical Chat
+ * Active only when the window is portrait (narrower than 3:4, e.g. a monitor rotated to 9:16).
+ * The chat stays where it is in the DOM - only its position changes,
+ * so everything in it keeps working as usual.
+ * The collapse-chat button works normally: collapsed chat = regular Twitch layout.
+ */
+
+@media (max-aspect-ratio: 3/4) {
+  :root {
+    --tvc-top: 5rem;   /* Twitch top bar */
+    --tvc-nav: 5rem;   /* collapsed side nav */
+  }
+  :root:has(.side-nav--expanded) {
+    --tvc-nav: 24rem;
+  }
+
+  /* ================= Regular view (no theatre mode) ================= */
+
+  /* Full-width player even with the chat open */
+  .channel-root__player--with-chat {
+    width: 100% !important;
+  }
+  .channel-root__info--with-chat {
+    width: 100% !important;
+  }
+
+  /* No scrollbar, so the player is exactly as wide as the page */
+  :root:has(.channel-root__right-column--expanded) .root-scrollable {
+    scrollbar-width: none !important;
+  }
+
+  /* Chat column: below the player, full width, down to the bottom of the window */
+  .right-column:not(.right-column--theatre) .channel-root__right-column--expanded {
+    position: fixed !important;
+    transform: none !important;
+    transition: none !important;
+    top: calc(var(--tvc-top) + (100vw - var(--tvc-nav)) * 0.5625) !important;
+    left: var(--tvc-nav) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Collapse-chat button - top left corner of the chat */
+  .toggle-visibility__right-column--expanded {
+    position: fixed !important;
+    transform: none !important;
+    top: calc(var(--tvc-top) + (100vw - var(--tvc-nav)) * 0.5625 + 0.9rem) !important;
+    left: calc(var(--tvc-nav) + 1rem) !important;
+    right: auto !important;
+  }
+
+  /* ========================= Theatre mode ========================= */
+
+  .persistent-player--theatre {
+    width: 100vw !important;
+    height: 56.25vw !important;
+  }
+  /* chat collapsed in theatre mode: the player fills the whole window again */
+  :root:has(.right-column--theatre.right-column--collapsed) .persistent-player--theatre {
+    height: 100% !important;
+  }
+
+  .right-column--theatre:not(.right-column--collapsed) {
+    position: fixed !important;
+    top: 56.25vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: auto !important;
+  }
+
+  /* ============ Chat column contents stretched to 100% ============ */
+
+  .right-column--theatre:not(.right-column--collapsed) .channel-root__right-column,
+  .right-column:not(.right-column--collapsed) .channel-root__right-column > div,
+  .right-column:not(.right-column--collapsed) .chat-shell,
+  .right-column:not(.right-column--collapsed) .stream-chat {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .right-column--theatre:not(.right-column--collapsed) .channel-root__right-column,
+  .right-column--theatre:not(.right-column--collapsed) .channel-root__right-column > div,
+  .right-column:not(.right-column--collapsed) .chat-shell,
+  .right-column:not(.right-column--collapsed) .chat-shell > div,
+  .right-column:not(.right-column--collapsed) .stream-chat {
+    height: 100% !important;
+  }
+}

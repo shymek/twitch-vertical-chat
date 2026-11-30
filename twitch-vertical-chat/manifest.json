@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Vertical Chat",
+  "version": "1.0.0",
+  "description": "Moves Twitch chat below the stream, full width, on a portrait (9:16) screen.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "css": ["vertical-chat.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
