@@ -1,4 +1,4 @@
-# Twitch Vertical Chat
+# Vertical Chat for Twitch
 
 A Chrome extension for portrait (9:16) monitors. When the window is in portrait orientation, the Twitch stream takes the full width and the chat sits below it, filling the rest of the screen.
 

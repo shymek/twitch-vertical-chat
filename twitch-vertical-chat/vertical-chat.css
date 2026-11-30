@@ -1,5 +1,5 @@
 /*
- * Twitch Vertical Chat
+ * Vertical Chat for Twitch
  * Active only when the window is portrait (narrower than 3:4, e.g. a monitor rotated to 9:16).
  * The chat stays where it is in the DOM - only its position changes,
  * so everything in it keeps working as usual.

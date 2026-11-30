@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Twitch Vertical Chat",
+  "name": "Vertical Chat for Twitch",
   "version": "1.0.0",
   "description": "Moves Twitch chat below the stream, full width, on a portrait (9:16) screen.",
   "icons": {
